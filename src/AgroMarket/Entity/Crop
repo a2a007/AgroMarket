@@ -1,0 +1,9 @@
+
+namespace AgroMarket.Entity;
+
+Class Crop{
+    private int cropId;
+    private String CropName;
+    private int FarmId;
+
+}

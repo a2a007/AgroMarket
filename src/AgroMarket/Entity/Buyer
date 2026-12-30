@@ -1,0 +1,23 @@
+using AgroMarket.Entity;
+using System.Net.Mail;
+
+class Buyer
+{
+    private int BuyerId { get => BuyerId; set => BuyerId = value; }
+    private String BusinessName { 
+        get => BusinessName; 
+        set
+        {
+            if(String.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Cannot be a empty or space");
+            
+            if()
+        }
+        }
+    private String ContactEmail;
+    private List<int> orderHistory { get => orderHistory; set => orderHistory = value; }
+
+    
+    public string ContactEmail1 { get => ContactEmail; set{ if(value.Contains('@'))ContactEmail = value; }}
+   
+}

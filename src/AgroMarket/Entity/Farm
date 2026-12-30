@@ -1,0 +1,16 @@
+using System.Globalization;
+
+namespace AgroMarket.Entity;
+
+class Farm
+{
+    private int FarmId;
+    private String FarmName;
+    private String Region;
+    private List<int>ListedProduce = new List<int>();
+
+    public int FarmId1 { get => FarmId; set => FarmId = value; }
+    public string FarmName1 { get => FarmName; set => FarmName = value; }
+    public string Region1 { get => Region; set => Region = value; }
+    public List<int> ListedProduce1 { get => ListedProduce; set => ListedProduce = value; }
+}
