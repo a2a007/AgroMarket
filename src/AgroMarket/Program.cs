@@ -2,7 +2,7 @@
 using AgroMarket.Entity;
 using Microsoft.Data.SqlClient;
 using System;
-using AgroMarket.Entity;
+using AgroMarket.Main;
 public class Program
 {
 
@@ -59,46 +59,71 @@ public class Program
 
     public static void Main(string[] args)
     {
-        // try
+        // // try
+        // // {
+        // //     SqlConnection consql = DBConnection.GetSqlConnection();
+        // //     consql.Open();
+        // //     Console.WriteLine("Connected successfully");
+        // //     consql.Dispose();
+        // // }
+        // // catch(SqlException e)
+        // // {
+        // //     Console.WriteLine(e.Message);
+        // // }
+        // while (true)
         // {
-        //     SqlConnection consql = DBConnection.GetSqlConnection();
-        //     consql.Open();
-        //     Console.WriteLine("Connected successfully");
-        //     consql.Dispose();
+        //     Console.WriteLine("Enter\n 1->to add Farms\n2->update Farm \n3-> Get all Farms \n4->get by id \n5->delete farm");
+        //     String choice = Console.ReadLine();
+        //     switch (choice)
+        //     {
+        //         case "1":
+        //             {
+        //                 addFarm();
+        //                 break;
+        //             }
+        //         case "2":
+        //             {
+        //                 updatechoice();
+        //                 break;
+        //             }
+        //         case "3":
+        //             {
+        //                 IFarmService.GetAllFarms();
+        //                 break;
+        //             }
+        //         case "4":
+        //             {
+        //                 getId();
+        //                 break;
+        //             }
+        //         case "5":
+        //             {
+        //                 deletebyId();
+        //                 break;
+        //             }
+        //     }
         // }
-        // catch(SqlException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        // }
+
+        
         while (true)
         {
-            Console.WriteLine("Enter\n 1->to add Farms\n2->update Farm \n3-> Get all Farms \n4->get by id \n5->delete farm");
-            String choice = Console.ReadLine();
-            switch (choice)
+            Console.WriteLine("Enter the choice \n1->Farm \n2->Buyer");
+            string ch=Console.ReadLine();
+            switch (ch)
             {
                 case "1":
                     {
-                        addFarm();
+                        FarmMain.Farm_main();
                         break;
                     }
                 case "2":
                     {
-                        updatechoice();
+                        BuyerMain.Buyer_main();
                         break;
                     }
-                case "3":
+                default:
                     {
-                        IFarmService.GetAllFarms();
-                        break;
-                    }
-                case "4":
-                    {
-                        getId();
-                        break;
-                    }
-                case "5":
-                    {
-                        deletebyId();
+                        Console.WriteLine("Invalid Choice");
                         break;
                     }
             }

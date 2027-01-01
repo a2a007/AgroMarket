@@ -11,19 +11,19 @@ public class IFarmService : FarmService
     public static Farm validFarm(string FarmName,string Region,string OwnerName)
     {
         // if(int.(data.FarmId) || )
-        // if(string.IsNullOrWhiteSpace(data.FarmName) || data.FarmName.Length<=100)
-            // throw new Exception("Invalid farmName");
+        if(string.IsNullOrWhiteSpace(FarmName) || FarmName.Length<=100)
+            throw new Exception("Invalid farmName");
         if(string.IsNullOrWhiteSpace(Region) || Region.Length<=50)
             throw new Exception("Invalid Region");
         if(string.IsNullOrWhiteSpace(OwnerName) || OwnerName.Length<=100)
-            throw new Exception("Invalid farmName");
+            throw new Exception("Invalid OwnerName");
         Farm f1 = new Farm(FarmName.Trim(),Region.Trim(),OwnerName.Trim());
         return f1;
     }
 
     public static int vaildFarmID(string farmId)
     {
-        if(string.IsNullOrWhiteSpace(farmId))
+        if(string.IsNullOrWhiteSpace(farmId) or )
             throw new ArgumentException("FarmID cannot be null");
         return int.Parse(farmId);
     }
@@ -108,37 +108,7 @@ public class IFarmService : FarmService
         }
         else
             Console.WriteLine("no data found");
-        //  try{
-        // using (SqlConnection con = DBConnection.GetSqlConnection())
-        // {
-        //     con.Open();
-        //     using(SqlCommand cmd = new SqlCommand("display_farms", con))
-        //     {
-        //         cmd.CommandType=CommandType.StoredProcedure;
-        //         cmd.Parameters.Add("@FarmId",SqlDbType.Int).Value = FarmID;
-        //         using (SqlDataReader reader = cmd.ExecuteReader())
-        //         {
-        //                 if (reader.Read())
-        //                 {
-        //                     return new Farm(
-        //                         reader["FarmName"].ToString() ?? string.Empty,
-        //                         reader["OwnerName"].ToString()  ?? string.Empty,
-        //                         reader["Region"].ToString() ?? string.Empty
-        //                         );
-        //                 }
-        //         }
-        //     }
-        // }
-        // }
-        // catch(SqlTypeException e)
-        // {
-        //     Console.WriteLine(e.Message);
-        // }
-        // catch(Exception e)
-        // {
-        //     Console.WriteLine(e.Message);
-        // }
-        // return null;
+        
     }
 
     public static void GetAllFarms()
@@ -232,30 +202,17 @@ public class IFarmService : FarmService
         using (SqlConnection con = DBConnection.GetSqlConnection())
         {
             con.Open();
-            using(SqlCommand cmd = new SqlCommand("display_farms", con))
+            using(SqlCommand cmd = new SqlCommand("delete_farm", con))
             {
                 cmd.CommandType=CommandType.StoredProcedure;
                 cmd.Parameters.Add("FarmId",SqlDbType.Int).Value=FarmId;
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                     Console.WriteLine();
-                    // if(reader.Read()){
-                    Console.WriteLine("FarmID   |FarmName    |Region   |OwnerName");
-                     Console.WriteLine();
-                    while (reader.Read())
-                    {
-                        Console.WriteLine(reader["FarmId"]+"  "+reader["FarmName"]+"   "+reader["Region"]+"   "+reader["OwnerName"]);
-                        // Console.Write();
-                        // Console.Write();
-                        // Console.Write();
-                    }
-                    // }
-                    // else
-                    //     Console.WriteLine("No data exists");
-                     Console.WriteLine();
+                int rows = cmd.ExecuteNonQuery();
+                    if(rows<0)
+                        throw new Exception("No rows deleted");
+                    else
+                        Console.WriteLine("Sucessfully deleted rows");
                 }
             }
-        }
         }
         catch(SqlTypeException e)
         {
