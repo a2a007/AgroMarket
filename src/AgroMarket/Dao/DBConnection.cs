@@ -2,8 +2,7 @@ using Microsoft.Data.SqlClient;
 
 public class DBConnection{
 
-    public static string SqlConnectionstring = 
-@"Server=localhost;
+    public static string SqlConnectionstring = @"Server=localhost;
           Database=demo;
           Trusted_Connection=True;
           TrustServerCertificate=True;";    
