@@ -73,8 +73,10 @@ class FarmMain
         // }
         while (true)
         {
-            Console.WriteLine("Enter\n 1->to add Farms\n2->update Farm \n3-> Get all Farms \n4->get by id \n5->delete farm");
+            Console.WriteLine("Enter\n 1->to add Farms\n2->update Farm \n3-> Get all Farms \n4->get by id \n5->delete farm\n6->return to main menu");
             String choice = Console.ReadLine();
+            if(string.IsNullOrWhiteSpace(choice))
+                throw new ArgumentException("Invlaid input");
             switch (choice)
             {
                 case "1":
@@ -100,6 +102,15 @@ class FarmMain
                 case "5":
                     {
                         deletebyId();
+                        break;
+                    }
+                case "6":
+                    {
+                        return;
+                    }
+                default:
+                    {
+                        Console.WriteLine("invlaid choice");
                         break;
                     }
             }

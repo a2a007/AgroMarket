@@ -9,14 +9,21 @@ public class IBuyerServices : BuyerServices
 {
     public static Buyer validate_buyer(string BusinessName,string ContactEmail,string City)
     {
-        if(string.IsNullOrWhiteSpace(BusinessName) || BusinessName.Length<100)
+        if(string.IsNullOrWhiteSpace(BusinessName) || BusinessName.Length>100)
             throw new ArgumentException("invalid input for businessName");
-         if(string.IsNullOrWhiteSpace(ContactEmail) || ContactEmail.Length<100)
+         if(string.IsNullOrWhiteSpace(ContactEmail) || ContactEmail.Length>100)
             throw new ArgumentException("invalid input for ContactEmail");   
-        if(string.IsNullOrWhiteSpace(City) || City.Length<50)
+        if(string.IsNullOrWhiteSpace(City) || City.Length>50)
             throw new ArgumentException("invalid input for City");
 
         return new Buyer(BusinessName,ContactEmail,City);
+    }
+
+    public static int vaildBuyerID(string buyerId)
+    {
+        if(string.IsNullOrWhiteSpace(buyerId) || buyerId.Any(char.IsLetter))
+            throw new ArgumentException("buyerId cannot be null or cannot contain letter");
+        return int.Parse(buyerId);
     }
     public static void AddBuyer(Buyer BuyerData)
     {
@@ -68,7 +75,7 @@ public class IBuyerServices : BuyerServices
                      Console.WriteLine();
                     while (reader.Read())
                     {
-                        Console.WriteLine(reader["FarmId"]+"  "+reader["FarmName"]+"   "+reader["Region"]+"   "+reader["OwnerName"]);
+                        Console.WriteLine(reader["BuyerId"]+"  "+reader["BusinessName"]+"   "+reader["ContactEmail"]+"   "+reader["City"]);
                         // Console.Write();
                         // Console.Write();
                         // Console.Write();
@@ -142,7 +149,7 @@ public class IBuyerServices : BuyerServices
         using (SqlConnection con = DBConnection.GetSqlConnection())
         {
             con.Open();
-            using(SqlCommand cmd = new SqlCommand("delete_farm", con))
+            using(SqlCommand cmd = new SqlCommand("delete_buyer", con))
             {
                 cmd.CommandType=CommandType.StoredProcedure;
                 cmd.Parameters.Add("BuyerId",SqlDbType.Int).Value=BuyerId;

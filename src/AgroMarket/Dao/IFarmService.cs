@@ -23,8 +23,8 @@ public class IFarmService : FarmService
 
     public static int vaildFarmID(string farmId)
     {
-        if(string.IsNullOrWhiteSpace(farmId) or )
-            throw new ArgumentException("FarmID cannot be null");
+        if(string.IsNullOrWhiteSpace(farmId) || farmId.Any(char.IsLetter))
+            throw new ArgumentException("FarmID cannot be null or contain letter");
         return int.Parse(farmId);
     }
 

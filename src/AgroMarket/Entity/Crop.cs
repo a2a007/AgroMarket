@@ -24,6 +24,4 @@ public class Crop{
         }
     
         public int FarmId { get => _FarmId; set => _FarmId = value; }
-
-
 }

@@ -107,7 +107,7 @@ public class Program
         
         while (true)
         {
-            Console.WriteLine("Enter the choice \n1->Farm \n2->Buyer");
+            Console.WriteLine("Enter the choice \n1->Farm \n2->Buyer\n3->crop\n4->Produce");
             string ch=Console.ReadLine();
             switch (ch)
             {
@@ -119,6 +119,16 @@ public class Program
                 case "2":
                     {
                         BuyerMain.Buyer_main();
+                        break;
+                    }
+                case "3":
+                    {
+                        CropMain.Crop_main();
+                        break;
+                    }
+                case "4":
+                    {
+                        ProduceMain.produce_main();
                         break;
                     }
                 default:
